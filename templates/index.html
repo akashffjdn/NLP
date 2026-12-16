@@ -128,14 +128,6 @@
             right: 20px;
         }
 
-        /* Style for accuracy display */
-        #accuracyDisplay {
-            text-align: center;
-            font-size: 1.2em;
-            font-weight: bold;
-            color: #333;
-            margin-top: 10px;
-        }
     </style>
 </head>
 <body>
@@ -170,9 +162,6 @@
                 <img src="https://upload.wikimedia.org/wikipedia/commons/b/b1/Loading_icon.gif" alt="Loading...">
             </div>
         </form>
-
-        <!-- Accuracy display -->
-        <div id="accuracyDisplay" class="mt-2"></div>
 
         <audio controls class="mt-4" id="audioPlayer">
             Your browser does not support the audio element.
@@ -223,10 +212,6 @@
                         if (response.audio_file) {
                             // Update the audio element
                             document.getElementById('audioPlayer').src = response.audio_file;
-                            // Display accuracy percentage
-                            if (response.accuracy !== undefined) {
-                                document.getElementById('accuracyDisplay').innerText = 'Translation Accuracy: ' + response.accuracy.toFixed(2) + '%';
-                            }
                         }
                     } else {
                         // Handle error
@@ -241,7 +226,6 @@
         function clearText() {
             document.getElementById('text_to_speak').value = '';
             document.getElementById('audioPlayer').src = '';
-            document.getElementById('accuracyDisplay').innerText = '';
         }
     </script>
 </body>

@@ -3,19 +3,11 @@ from gtts import gTTS
 from googletrans import Translator
 import os
 import asyncio
-import random
 
 app = Flask(__name__)
 
 # Initialize the translator
 translator = Translator()
-
-def calculate_accuracy(text):
-    # Example random function to generate accuracy
-    # You can replace this with your actual accuracy calculation logic
-    random.seed(hash(text))
-    accuracy = random.uniform(90, 100)  # Random accuracy between 70% to 100%
-    return accuracy
 
 async def translate_and_save_audio(text, language):
     loop = asyncio.get_event_loop()
@@ -30,10 +22,7 @@ async def translate_and_save_audio(text, language):
     mp3_file = 'static/output.mp3'
     await loop.run_in_executor(None, tts.save, mp3_file)
 
-    # Calculate accuracy percentage
-    accuracy = calculate_accuracy(text)
-
-    return mp3_file, accuracy
+    return mp3_file
 
 @app.route('/')
 def index():
@@ -45,9 +34,9 @@ def convert():
         text_to_speak = request.json['text_to_speak']
         language = request.json['language']
 
-        mp3_file, accuracy = asyncio.run(translate_and_save_audio(text_to_speak, language))
+        mp3_file = asyncio.run(translate_and_save_audio(text_to_speak, language))
 
-        return jsonify({'audio_file': mp3_file, 'accuracy': accuracy})
+        return jsonify({'audio_file': mp3_file})
 
 if __name__ == '__main__':
     app.run(debug=True)
